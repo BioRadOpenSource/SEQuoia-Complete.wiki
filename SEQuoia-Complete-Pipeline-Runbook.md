@@ -28,12 +28,15 @@ To get from the circleci build, go to a completed or failed build and click the 
 ## Deploy Reference Genomes 
 
 1. Clone genome-annotations: https://github.com/digitalbiology/genome-annotations 
-1. Build and push to AWS: 
+1. Build and push to AWS. Note that you will have to swap the awspath for each environment you need to deploy in. 
+1. Log into the prod environment and make the tar files public.
+ 
 ```bash
-    perl build.pl --starPath=(readlink -f ~/miniconda3/bin/STAR) --genome=ALL --awsExec=(readlink -f ~/miniconda3/bin/aws) --awspath=s3://dbg-atac-seq-data-dev/ref_data/2dcomplete/0814191548 
+    git clone https://github.com/digitalbiology/genome-annotations
+    cd genome-annotations
+    # update 0814191548 as necessary depending on environment
+    perl build.pl --starPath=(readlink -f ~/miniconda3/bin/STAR) --genome=ALL --awsExec=(readlink -f ~/miniconda3/bin/aws) --awspath=s3://dbg-atac-seq-data-dev/ref_data/2dcomplete/0814191548
 ```
-    Note that you will have to swap the awspath for each environment you need to deploy in. 
-1. Log into the prod environment and make the tar files public: 
 
 ## Deploy Toolkit 
 
