@@ -40,19 +40,22 @@ To get from the circleci build, go to a completed or failed build and click the 
 The toolkit container is built on top of the `2d-complete-all` container. CI should take care of this for you. 
 
 1. Navigate to the SEQuoia-Complete directory 
-1. Create a tag 
-```bash
-    git tag -a v0.1.11-rc -m ‘Small spelling fixes’ 
-
-    git push --tags 
-```
-    This will trigger a build here: https://hub.docker.com/repository/docker/bioraddbg/2d-complete-all 
+1. Create a tag This will trigger a build here: https://hub.docker.com/repository/docker/bioraddbg/2d-complete-all
 
 1. Clone this repo: https://github.com/digitalbiology/SEQuoiaAnalysisToolkit 
-1. Navigate into it and update the Dockerfile to point to the newly tagged version of 2d-complete all that was made.  
+1. Navigate into it and update the Dockerfile to point to the newly tagged version of 2d-complete all that was made.
+
+```bash
+    git tag -a v0.1.11-rc -m ‘Small spelling fixes’ 
+    git push --tags 
+    git clone https://github.com/digitalbiology/SEQuoiaAnalysisToolkit
+    cd SEQuoiaAnalysisToolkit
+    # update Dockerfile to point to newly tagged version of 2d-complete
+```
 1. Create a tag but DO NOT PUSH till the 2d-complete-all container has finished building 
 ```bash
-    git tag -a v0.1.11-rc -m ‘Version bump’ 
+    git tag -a v0.1.11-rc -m ‘Version bump’
+    # WAIT FOR 2d-complete-all container to finish building
     git push --tags 
 ```
 The new version should be visible here: https://hub.docker.com/repository/docker/bioraddbg/sequoia_analysis_toolkit 
